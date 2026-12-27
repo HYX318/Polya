@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+"""Run the editor or the research CLI from this checkout."""
+import sys
+
+from polya import main
+
+sys.exit(main())

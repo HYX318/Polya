@@ -1,0 +1,52 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amsthm,amssymb}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\begin{theorem}[Uniform limit theorem]\label{thm:uniform-limit}
+Let $(X,d)$ be a metric space. Suppose that $f_n:X\to\mathbb{R}$
+is continuous for each $n\ge1$ and that $f_n\to f$ uniformly on $X$.
+Then $f$ is continuous on $X$.
+\end{theorem}
+
+\begin{proof}
+In order to establish the assertion of the theorem, we will proceed
+by using the epsilon--delta definition of continuity. First of all,
+let us fix an arbitrary point $a\in X$ and an arbitrary positive
+number $\varepsilon>0$. We are interested in controlling the quantity
+$|f(x)-f(a)|$ for points in a neighborhood of the fixed point.
+
+At this stage, it is helpful to introduce a suitable intermediate
+function. More precisely, for each $n\ge 1$, by adding and
+subtracting the appropriate terms and then making use of the triangle
+inequality, we obtain the following fundamental estimate,
+\[
+  |f(x)-f(a)|\le |f(x)-f_n(x)|
+    +|f_n(x)-f_n(a)|+|f_n(a)-f(a)|.
+\]
+In what follows, we will deal with each of these three terms
+separately. By the very definition of uniform convergence we can find
+an index $N$ with the property that
+\[
+  |f(y)-f_N(y)|<\varepsilon/3\quad\text{for every }y\in X.
+\]
+It is important to point out that this particular choice controls
+both the first and the third term in the above inequality.
+
+Next we make use of the fact that the function $f_N$ is continuous
+at the point $a$. In view of this fact, there exists a positive
+number $\delta>0$ such that
+\[
+  d(x,a)<\delta\quad\Longrightarrow\quad
+  |f_N(x)-f_N(a)|<\varepsilon/3.
+\]
+Finally, putting together all the estimates we have established above
+and considering an arbitrary point $x\in X$ with $d(x,a)<\delta$,
+we arrive at the desired conclusion that
+\[
+  |f(x)-f(a)|<\varepsilon/3+\varepsilon/3+\varepsilon/3=\varepsilon.
+\]
+This clearly demonstrates that $f$ is continuous at $a$. Since our
+initial choice of the point was arbitrary, the desired statement
+now follows, and the proof is complete.
+\end{proof}
+\end{document}

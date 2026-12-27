@@ -1,0 +1,55 @@
+.desk-switch {
+  padding:7px 11px; border-radius:6px; color:#244f42; border:1px solid #b9cabe;
+  font-size:13px; font-weight:600; text-decoration:none; white-space:nowrap;
+}
+.desk-switch:hover {background:#edf3ee}
+.research-invite {
+  grid-column:1 / -1; border-radius:16px; color:#fbfaf1; isolation:isolate; position:relative;
+  background:linear-gradient(118deg,#193e35,#245447);
+  padding:clamp(28px,4vw,45px) clamp(26px,5vw,60px); overflow:hidden;
+}
+.research-invite::after {
+  content:""; position:absolute; inset:0 0 0 auto; width:55%; z-index:-1;
+  background:url("/waves.svg") no-repeat right center / cover;
+}
+.research-invite h1 {
+  font:600 clamp(30px,3.3vw,42px)/1.3 "Songti SC",STSong,"Noto Serif SC",serif;
+  margin:12px 0 10px; letter-spacing:.025em; color:inherit;
+}
+.research-invite p {margin:0; color:#d6e3d9; font-size:14px; line-height:1.9}
+.portal-label,.research-invite .portal-label {
+  font:500 11px/1.5 "SFMono-Regular",Consolas,monospace; letter-spacing:.14em;
+  text-transform:uppercase; color:#a5cfb3;
+}
+.portal-actions {display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:25px}
+.portal-actions a {
+  color:#fcfbf3; text-decoration:none; font-size:14px; line-height:1.3; font-weight:550;
+  border:1px solid #8ba99b; border-radius:7px; padding:11px 19px; display:inline-flex; gap:13px;
+}
+.portal-actions a:first-child {background:#f7f4e6; color:#163d32; border-color:#f7f4e6}
+.portal-actions a:hover {background:#346353}
+.portal-actions a:first-child:hover {background:white}
+.portal-actions a.portal-more {padding-inline:8px; border-color:transparent}
+#welcome .welcome-grid {max-width:1140px; margin:clamp(8px,3.6vh,50px) auto; row-gap:42px}
+#welcome .open-card {padding-left:12px}
+#welcome .open-card h2 {font-size:27px; font-weight:600; margin:7px 0 12px}
+#welcome .open-card p {margin-bottom:18px}
+#welcome .open-card .portal-label {color:#52715e}
+#welcome .recent {margin-top:0}
+@media(max-width:920px){
+  .research-invite::after {width:46%; opacity:.72}
+  .research-invite>div {max-width:65%}
+}
+@media(max-width:750px){
+  #welcome .welcome-grid {padding:14px; margin:0 auto 28px}
+  #welcome .open-card {padding:30px 6px}
+  #welcome .recent {margin:4px 6px}
+  .research-invite>div {max-width:100%}
+  .research-invite::after {width:65%; opacity:.24; background-position:30% center}
+  .research-invite {padding:25px 21px; border-radius:11px}
+  .portal-actions {gap:9px; margin-top:20px}
+  .portal-actions a {padding:10px 13px; font-size:13px}
+  .desk-switch {font-size:12px; padding:6px 7px}
+}
+@media(max-width:420px){.desk-switch span {display:none}}
+

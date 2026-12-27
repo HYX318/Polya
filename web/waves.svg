@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 304" fill="none">
+  <defs>
+    <path id="curve" d="M-54 120 C50 172 73 203 152 112 S257 -14 326 90 S452 174 592 18"/>
+    <g id="leaves" stroke-width="1.05">
+      <use href="#curve" transform="translate(0 0)"/>
+      <use href="#curve" transform="translate(-3 5) skewX(1.5)"/>
+      <use href="#curve" transform="translate(-6 10) skewX(3)"/>
+      <use href="#curve" transform="translate(-9 15) skewX(4.5)"/>
+      <use href="#curve" transform="translate(-12 20) skewX(6)"/>
+      <use href="#curve" transform="translate(-15 25) skewX(7.5)"/>
+    </g>
+    <linearGradient id="ink">
+      <stop stop-color="#b6cda6" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#a6ccad" stop-opacity=".75"/>
+      <stop offset=".68" stop-color="#d4e9c3"/>
+      <stop offset="1" stop-color="#9ebd99" stop-opacity=".6"/>
+    </linearGradient>
+    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".95" fill="#c8e4ca" opacity=".26"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".44" stop-color="white"/>
+    </linearGradient>
+    <mask id="mask"><rect width="536" height="304" fill="url(#fade)"/></mask>
+  </defs>
+  <g mask="url(#mask)">
+    <rect width="536" height="304" fill="url(#grid)"/>
+    <path stroke="#a7c1a9" opacity=".42" d="M32 227H536M302 291V16"/>
+    <path stroke="#c8e4ca" d="m298 22 4 -7 4 7"/>
+    <g stroke="url(#ink)" transform="translate(-8 -5)">
+      <use href="#leaves"/>
+      <use href="#leaves" transform="translate(-18 30) skewX(9)"/>
+      <use href="#leaves" transform="translate(-36 60) skewX(18)"/>
+      <use href="#leaves" transform="translate(-54 90) skewX(27)"/>
+      <use href="#leaves" transform="translate(-72 120) skewX(36)"/>
+    </g>
+    <use href="#curve" transform="translate(-44 55) skewX(18)" stroke="#f0c382" stroke-width="2.6"/>
+    <circle cx="302" cy="134" r="5.7" fill="#fed89e" stroke="#1e473d" stroke-width="2"/>
+    <path d="M302 134h139" stroke="#f0c382" stroke-dasharray="3 5"/>
+    <g font-family="Georgia,serif" font-style="italic" font-size="15" fill="#f2d5a4">
+      <text x="315" y="28">u</text><text x="496" y="245">ξ</text>
+    </g>
+  </g>
+</svg>
+

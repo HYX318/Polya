@@ -1,0 +1,27 @@
+\begin{proof}
+Fix $\varepsilon>0$. At each $x\in K$ the error decreases to zero.
+We seek a single index at which the error is less than $\varepsilon$
+throughout $K$. The points where this bound already holds at step
+$n\ge 1$ form the set
+\[
+  U_n=\{x\in K:f_n(x)-f(x)<\varepsilon\}.
+\]
+Then $U_n$ is open in $K$ by continuity of $f_n-f$, and monotonicity
+implies that $U_n\subseteq U_{n+1}$.
+
+For each $x\in K$, pointwise convergence ensures that $x\in U_n$
+for some $n$. Hence
+\[
+  K=\bigcup_{n\ge 1} U_n.
+\]
+By compactness of $K$, we can choose a finite subcover
+$U_{n_1},\ldots,U_{n_r}$. Let $N=\max\{n_1,\ldots,n_r\}$.
+Since the sets are nested, the one with index $N$ contains all the
+members of this subcover. Thus $U_N=K$.
+
+It follows that for each $n\ge N$ and each $x\in K$,
+\[
+  0\le f_n(x)-f(x)\le f_N(x)-f(x)<\varepsilon.
+\]
+Since $\varepsilon>0$ was arbitrary, $f_n\to f$ uniformly on $K$.
+\end{proof}

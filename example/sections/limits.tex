@@ -1,0 +1,42 @@
+\section{Order of the limiting profiles}
+\begin{lemma}\label{lem:sign}
+If $f$ is continuous on $[a,b]$ and $f(a)<0<f(b)$, then $f$ has a zero in $(a,b)$.
+\end{lemma}
+\begin{proof}
+This follows from the intermediate value theorem.
+\end{proof}
+
+\begin{remark}\label{rem:limits}
+Every bounded monotone real function has finite one-sided limits at infinity.
+\end{remark}
+
+\begin{lemma}\label{lem:shift}
+Suppose $g_n$ converges locally uniformly to a continuous function $g$ and
+$x_n\to x$. Then $g_n(x_n)\to g(x)$.
+\end{lemma}
+\begin{proof}
+A compact interval contains $x$ and all sufficiently late $x_n$.
+Local uniform convergence on that interval and continuity at $x$ give the assertion.
+\end{proof}
+
+\begin{lemma}[Order of the inner limits]\label{lem:inner-order}
+Let $u_n:\mathbb R\to[0,1]$ be nondecreasing, and let $b_n-a_n\to+\infty$.
+Suppose $u_n(a_n+\cdot)\to u_-$ and $u_n(b_n+\cdot)\to u_+$ locally uniformly.
+Then $u_-(+\infty)\le u_+(-\infty)$.
+\end{lemma}
+\begin{proof}
+Fix $R>0$ and consider the sequence of values $u_n(a_n+R)$.
+It is clear that the sequence is bounded.
+Eventually $a_n+R\le b_n-R$, so monotonicity gives
+$u_n(a_n+R)\le u_n(b_n-R)$. Letting $n\to\infty$ yields
+$u_-(R)\le u_+(-R)$. Then let $R\to\infty$ and use Remark~\ref{rem:limits}.
+\end{proof}
+
+\begin{theorem}\label{thm:parts}
+Assume the hypotheses of Lemma~\ref{lem:inner-order}.
+\begin{enumerate}
+\item\label{part:mono} Both limits are nondecreasing.
+\item\label{part:range} Both take values in $[0,1]$.
+\item\label{part:order} Their inner limits are ordered.
+\end{enumerate}
+\end{theorem}

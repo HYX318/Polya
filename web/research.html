@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Pólya · 科研工作台</title>
+  <link href="/portal.css" rel="stylesheet">
+  <link href="/research.css" rel="stylesheet">
+  <script src="/research.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="mast">
+    <a class="wordmark" href="#" aria-label="Pólya 课题列表">Pólya<span>.</span></a>
+    <a class="section-title" href="#">科研工作台</a>
+    <div id="desk-tools"></div>
+    <a class="editor-link" href="/">论文润色 <span aria-hidden="true">↗</span></a>
+  </header>
+  <div id="desk-view">
+    <main id="content" class="landing"><p class="loading">正在读取本机课题…</p></main>
+  </div>
+  <div id="announcements" class="sr" aria-live="polite"></div>
+  <div id="notice" role="alert" hidden></div>
+  <dialog id="panel" aria-labelledby="panel-title"></dialog>
+  <noscript>请启用 JavaScript，或用 polya research --help 查看命令行用法。</noscript>
+</body>
+</html>
+

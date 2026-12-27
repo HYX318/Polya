@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Pólya · 数学研究与论文润色</title>
+  <link href="/style.css" rel="stylesheet">
+  <link href="/portal.css" rel="stylesheet">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <button id="home" class="brand" title="工作空间列表" aria-label="工作空间列表">Pólya<span class="period">.</span></button>
+    <span class="brand-line"></span>
+    <span id="project">数学论文润色</span>
+    <select id="main" aria-label="选择 TeX 文件" hidden></select>
+    <div class="spacer"></div>
+    <span id="codex-status" class="status"></span>
+    <button id="options" hidden>写作偏好</button>
+    <a class="desk-switch" href="/research.html">科研工作台 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="welcome">
+    <div class="welcome-grid">
+      <section class="research-invite">
+        <div>
+          <p class="portal-label">Pólya &nbsp; / &nbsp; Research</p>
+          <h1>自主数学研究</h1>
+          <p>从一个问题出发，追踪文献依据、证明路线与独立审稿。<br>课题保存在你指定的本机目录，确认后才启动研究。</p>
+          <div class="portal-actions">
+            <a href="/research.html#new">新建课题 <span aria-hidden="true">＋</span></a>
+            <a href="/research.html#open">打开研究目录</a>
+            <a class="portal-more" href="/research.html">最近课题 →</a>
+          </div>
+        </div>
+      </section>
+      <section class="open-card">
+        <div class="portal-label">Manuscript</div>
+        <h2>润色数学证明</h2>
+        <p>打开整篇论文、章节或单独的证明。Pólya 会结合上下文润色，标出两版之间的改动。</p>
+        <div class="actions">
+          <button id="pick-file" class="primary" disabled>选择 TeX 文件…</button>
+          <button id="pick-folder" disabled>选择文件夹…</button>
+        </div>
+        <details id="manual-path">
+          <summary>输入路径</summary>
+          <form id="open-form">
+            <label for="path">论文文件夹或任意 .tex 文件路径</label>
+            <input id="path" type="text" placeholder="/path/to/proof.tex" autocomplete="off" spellcheck="false" required>
+            <button id="open" type="submit" disabled>打开工作空间</button>
+          </form>
+        </details>
+        <button class="example-link" id="example" disabled>
+          <span>查看 Dini 定理的润色对照 <span aria-hidden="true">→</span></span>
+          <small>一页证明 · 离线示例</small>
+        </button>
+        <button class="quiet" id="multi-example" disabled>打开多文件示例</button>
+      </section>
+      <section class="recent">
+        <h2>最近打开的论文</h2>
+        <div id="recents"></div>
+      </section>
+    </div>
+  </main>
+
+  <main id="desk" hidden>
+    <fieldset id="mobile-panels">
+      <legend class="visually-hidden">工作区面板</legend>
+      <label><input type="radio" name="mobile-panel" id="mobile-library">大纲与文件</label>
+      <label><input type="radio" name="mobile-panel" id="mobile-reader" checked>稿件与对照</label>
+    </fieldset>
+    <nav id="library">
+      <div class="panel-head">
+        项目导航
+        <button id="collapse-left" aria-label="收起项目导航">‹</button>
+      </div>
+      <div class="tabs" id="navtabs">
+        <button data-nav="outline">大纲</button>
+        <button data-nav="files">文件</button>
+        <button data-nav="bib">文献</button>
+        <button data-nav="history">历史</button>
+      </div>
+      <div class="scroll" id="navlist"></div>
+    </nav>
+    <div id="left-grip" class="grip" aria-label="调整项目导航宽度" role="separator" tabindex="0"></div>
+    <section id="document">
+      <div class="doc-tools">
+        <button id="show-left" title="展开项目导航" hidden>导航</button>
+        <div class="tabs" id="views" aria-label="稿件视图">
+          <button data-view="reader" class="active">阅读</button>
+          <button data-view="draft" id="comparison-tab" disabled>润色对照</button>
+          <button data-view="pdf">PDF</button>
+          <button data-view="source" class="source-tab">编辑 TeX</button>
+          <details id="source-tools">
+            <summary>更多</summary>
+            <div class="view-options">
+              <button data-view="split">源码与 PDF 分屏</button>
+              <button data-view="diff">源码差异</button>
+            </div>
+          </details>
+        </div>
+        <div class="spacer"></div>
+        <strong id="document-name">稿件</strong>
+        <span class="status" id="save-status"></span>
+        <button id="find">搜索</button>
+        <button id="save">保存</button>
+      </div>
+      <section id="setup" aria-label="润色选区">
+        <div class="scope-row">
+          <strong id="target-name">从大纲选择证明，或在正文中划选段落</strong>
+          <button id="current-file" title="只选择当前 TeX 文件的正文，不包含它引入的其他文件" hidden>选择当前文件</button>
+          <select id="part" aria-label="定理范围" hidden>
+            <option value="proof">仅证明</option>
+            <option value="statement">仅陈述</option>
+            <option value="both">陈述与证明</option>
+          </select>
+          <details id="scope-options">
+            <summary>范围与要求</summary>
+            <div class="scope-popover">
+              <div id="kept-targets" class="compact" hidden></div>
+              <div id="pieces"></div>
+              <div class="row">
+                <button id="keep-target" hidden>追加目标</button>
+                <button id="whole">选择全文</button>
+              </div>
+              <label for="instructions">补充要求（可选）</label>
+              <textarea id="instructions" placeholder="例如，保留最后一段的写法。" rows="3"></textarea>
+              <span class="small" id="narrow-note"></span>
+              <div class="small" id="edit-scope"></div>
+            </div>
+          </details>
+          <div class="spacer"></div>
+          <select id="provider" aria-label="润色服务">
+            <option value="demo">离线示例</option>
+            <option value="codex">Codex CLI</option>
+          </select>
+          <button id="start" class="primary" disabled>一键润色</button>
+        </div>
+        <div id="read-scope" class="small"></div>
+        <p class="warning" id="scope-upgrade" hidden></p>
+      </section>
+      <form id="searchbar" hidden>
+        <input id="query" aria-label="搜索当前文件" placeholder="搜索当前文件" required>
+        <button>下一处</button>
+        <button id="end-search" type="button">关闭</button>
+      </form>
+      <div id="sync-alert" class="warning" hidden></div>
+      <div id="canvas">
+        <section id="reader-pane" aria-label="稿件阅读" tabindex="0"></section>
+        <section id="draft-pane" aria-label="润色对照" tabindex="0" hidden></section>
+        <div id="source-pane" hidden>
+          <div id="text-wrap">
+            <pre aria-hidden="true" id="gutter"></pre>
+            <textarea id="editor" aria-label="LaTeX 源码" autocapitalize="off" autocomplete="off" spellcheck="false" wrap="off"></textarea>
+          </div>
+          <div id="resource" hidden></div>
+        </div>
+        <div id="pdf-pane" hidden></div>
+        <div id="diff-pane" hidden></div>
+      </div>
+      <div id="selection-bar" hidden>
+        <span>选区</span>
+        <button data-selection="polish">选为润色范围</button>
+        <button id="add-range">追加选区</button>
+      </div>
+      <div class="build-bar" id="build-bar">
+        <select id="engine" aria-label="TeX 引擎"></select>
+        <button id="compile">编译 PDF</button>
+        <span class="small" id="build-status"></span>
+        <button id="build-details" hidden>日志</button>
+        <div class="spacer"></div>
+        <span id="cursor" class="mono small"></span>
+      </div>
+    </section>
+  </main>
+  <dialog id="dialog">
+    <form id="dialog-form">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button id="close-dialog" type="button" aria-label="关闭弹窗">×</button>
+      </div>
+      <div id="dialog-body"></div>
+      <div id="dialog-actions" class="actions"></div>
+    </form>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

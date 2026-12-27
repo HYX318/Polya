@@ -1,0 +1,26 @@
+\begin{proof}
+Fix $a\in X$ and $\varepsilon>0$. To estimate $|f(x)-f(a)|$, we
+compare both values with those of the same continuous function in
+the sequence. For each $n\ge 1$, the triangle inequality yields
+\[
+  |f(x)-f(a)|\le |f(x)-f_n(x)|
+    +|f_n(x)-f_n(a)|+|f_n(a)-f(a)|.
+\]
+The two outer terms can be made small independently of the distance
+between the points. Indeed, by uniform convergence we can choose $N$
+so that
+\[
+  |f(y)-f_N(y)|<\varepsilon/3\quad\text{for every }y\in X.
+\]
+The middle term now involves only the fixed function $f_N$.
+By continuity at $a$, there exists $\delta>0$ such that
+\[
+  d(x,a)<\delta\quad\Longrightarrow\quad
+  |f_N(x)-f_N(a)|<\varepsilon/3.
+\]
+Thus for all $x\in X$ with $d(x,a)<\delta$,
+\[
+  |f(x)-f(a)|<\varepsilon/3+\varepsilon/3+\varepsilon/3=\varepsilon.
+\]
+This proves continuity of $f$ at the arbitrary point $a$.
+\end{proof}

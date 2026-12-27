@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "skipLibCheck": true,
+    "strict": false
+  },
+  "include": [
+    "app.js",
+    "source.js",
+    "reader.js",
+    "draft.js",
+    "comparison.js",
+    "research.js",
+    "research-setup.js",
+    "research-models.js",
+    "research-ui.js",
+    "research-views.js",
+    "research-records.js",
+    "contracts.d.ts"
+  ]
+}

@@ -1,0 +1,52 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+
+\begin{document}
+\begin{theorem}[Dini's theorem]\label{thm:dini}
+Let $K$ be a nonempty compact metric space and let $f_n:K\to\mathbb R$
+be continuous for each $n\ge 1$. Suppose that $f_n(x)$ decreases to
+$f(x)$ for each $x\in K$ and that $f$ is continuous on $K$.
+Then $f_n\to f$ uniformly on $K$.
+\end{theorem}
+
+\begin{proof}
+We will now proceed to establish the desired result in a rigorous and
+systematic manner. To begin with, fix $\varepsilon>0$. It is important to
+note at this stage that the index obtained from pointwise convergence
+may depend on $x\in K$. Our ultimate objective is to obtain a single index
+at which the error is less than $\varepsilon$ on the entire space $K$.
+
+To this end, for each $n\ge 1$, we introduce the following auxiliary set,
+which will play a crucial role in the argument,
+\[
+  U_n=\{x\in K:f_n(x)-f(x)<\varepsilon\}.
+\]
+First and foremost, it is worth observing that $U_n$ is open in $K$.
+Indeed, this is a direct consequence of the fact that $f_n-f$ is
+continuous. Furthermore, by taking into consideration the monotonicity
+assumption in the statement of the theorem, we can deduce that
+$U_n\subseteq U_{n+1}$.
+
+Next, let us consider an arbitrary point $x\in K$. By the very definition
+of pointwise convergence, we know that $x\in U_n$ for some index $n$.
+Consequently, we arrive at the identity
+\[
+  K=\bigcup_{n\ge 1} U_n.
+\]
+At this point, we are in a position to invoke the compactness of $K$.
+More specifically, this allows us to extract a finite subcover
+$U_{n_1},\ldots,U_{n_r}$ from the open cover in question.
+Let $N=\max\{n_1,\ldots,n_r\}$.
+As a consequence of the fact that all these sets are nested, the member
+with index $N$ covers the entire space. We can now conclude that $U_N=K$.
+
+Finally, for each $n\ge N$ and each $x\in K$, it follows from the
+monotone decrease to the limit and the definition of the open sets that
+\[
+  0\le f_n(x)-f(x)\le f_N(x)-f(x)<\varepsilon.
+\]
+Since $\varepsilon>0$ was arbitrary, we have successfully demonstrated
+that $f_n\to f$ uniformly on $K$, as was to be shown.
+\end{proof}
+\end{document}
