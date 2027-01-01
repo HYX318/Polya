@@ -1,13 +1,17 @@
 // Export the same before/after view as the editor without a server or network.
-import {readFile, mkdir, writeFile} from "node:fs/promises";
-import {comparisonHTML, watchComparisons} from "../web/comparison.js";
-import {renderManuscript} from "../web/reader.js";
-import {escaped} from "../web/source.js";
+import { readFile, mkdir, writeFile } from "node:fs/promises";
+import { comparisonHTML, watchComparisons } from "../web/static/editor/comparison.js";
+import { renderManuscript } from "../web/static/shared/reader.js";
+import { escaped } from "../web/static/shared/source.js";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFile(new URL(path, root), "utf8");
-await mkdir(new URL("output/", root), {recursive:true});
-for (const [folder, title] of [["dini", "Dini 定理"], ["uniform-limit", "一致极限定理"]]) {
+const check = process.argv.includes("--check");
+if (!check) await mkdir(new URL("examples/output/", root), { recursive: true });
+for (const [folder, title] of [
+  ["dini", "Dini 定理"],
+  ["uniform-limit", "一致极限定理"],
+]) {
   const tex = await read(`examples/${folder}/main.tex`);
   const before = tex.match(/\\begin\{proof\}[\s\S]*?\\end\{proof\}/)[0];
   const after = (await read(`examples/${folder}/after.tex`)).trim();
@@ -21,7 +25,7 @@ for (const [folder, title] of [["dini", "Dini 定理"], ["uniform-limit", "一�
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>${title} · Pólya 润色对照</title>
 <style>
-${await read("web/style.css")}
+${await read("web/static/style.css")}
 body{background:#f3f4ed}
 #draft-pane{max-width:1480px;margin:0 auto;overflow:visible;padding-top:14px}
 .draft-title{font:600 20px/1.4 var(--reading-serif);letter-spacing:-.01em}
@@ -79,5 +83,10 @@ copy.onclick = async () => {
 </script>
 </body>
 </html>`;
-  await writeFile(new URL(`output/${folder}-comparison.html`, root), page);
+  const output = `examples/output/${folder}-comparison.html`;
+  if (check) {
+    if ((await read(output)) !== page) throw new Error(`${output} 已过期，请运行 make examples。`);
+  } else {
+    await writeFile(new URL(output, root), page);
+  }
 }

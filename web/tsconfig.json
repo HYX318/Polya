@@ -12,20 +12,15 @@
       "DOM.Iterable"
     ],
     "skipLibCheck": true,
-    "strict": false
+    "strict": false,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
   },
   "include": [
-    "app.js",
-    "source.js",
-    "reader.js",
-    "draft.js",
-    "comparison.js",
-    "research.js",
-    "research-setup.js",
-    "research-models.js",
-    "research-ui.js",
-    "research-views.js",
-    "research-records.js",
+    "static/**/*.js",
     "contracts.d.ts"
+  ],
+  "exclude": [
+    "static/vendor"
   ]
 }
