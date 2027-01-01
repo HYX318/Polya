@@ -4,12 +4,11 @@
 .env
 .env.*
 !.env.example
+.venv/
 __pycache__/
-example/*.aux
-example/*.log
-example/*.fls
-example/*.fdb_latexmk
-example/*.synctex.gz
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
 tmp/pdfs/
 examples/*/*.aux
 examples/*/*.log
@@ -17,3 +16,4 @@ examples/*/*.fls
 examples/*/*.fdb_latexmk
 examples/*/*.synctex.gz
 examples/*/main.pdf
+!examples/multi-file/main.pdf

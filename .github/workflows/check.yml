@@ -1,0 +1,36 @@
+name: Offline checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install development tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --group dev
+          npm --prefix web ci --ignore-scripts
+      - name: Install TeX and PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended poppler-utils
+      - name: Check source, tests and generated files
+        run: make check
+      - name: Test browser workflows on temporary manuscripts
+        run: |
+          web/node_modules/.bin/playwright install --with-deps chromium
+          make e2e

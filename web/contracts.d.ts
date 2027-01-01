@@ -714,6 +714,144 @@ export interface ResearchCheckpoint {
   digest: string;
 }
 
+export interface ResearchSourceAccess {
+  access: string;
+  required: boolean;
+  allow_api: boolean;
+}
+
+export interface ResearchSource {
+  access: string;
+  required: boolean;
+  allow_api: boolean;
+  id: string;
+  title: string;
+  authors: string;
+  files: Record<string, string>;
+}
+
+export interface ResearchSourceCheck {
+  access: string;
+  required: boolean;
+  allow_api: boolean;
+  purpose: string;
+}
+
+export interface ResearchChecks {
+  credentials: string;
+  workspace: string;
+  writing_rules: string;
+}
+
+export interface ResearchDiagnostic {
+  offline: boolean;
+  provider: "openai" | "codex";
+  checks: ResearchChecks;
+  model_blockers: Array<string>;
+  programs: Record<string, boolean>;
+  sources: Record<string, ResearchSourceCheck>;
+}
+
+export interface ResearchPriorReceipt {
+  call: number;
+  binding: string;
+}
+
+export interface ResearchClaimOptions {
+  prior?: ResearchPriorReceipt;
+}
+
+export interface ResearchClaim {
+  prior?: ResearchPriorReceipt;
+  id: string;
+  statement: string;
+  status: string;
+  depends_on: Array<string>;
+}
+
+export interface ResearchArtifact {
+  base: string;
+  files: Record<string, string>;
+  digest: string;
+}
+
+export interface ResearchPriorReviewOptions {
+  definition_check?: boolean;
+}
+
+export interface ResearchPriorReview {
+  definition_check?: boolean;
+  claim: string;
+  revision: number;
+  call: number;
+  evidence: Array<string>;
+  unresolved: Array<string>;
+}
+
+export interface ResearchPriorLookupOptions {
+  followup_of?: number;
+  reused_from?: number;
+  windows?: Record<string, Record<string, string | number>>;
+  definition_pages?: boolean;
+}
+
+export interface ResearchPriorLookup {
+  followup_of?: number;
+  reused_from?: number;
+  windows?: Record<string, Record<string, string | number>>;
+  definition_pages?: boolean;
+  claim: string;
+  call: number;
+  source: string;
+  query: string;
+  status: string;
+  ids: Array<string>;
+}
+
+export interface ResearchStateOptions {
+  prior_reviews?: Array<ResearchPriorReview>;
+  prior_lookups?: Array<ResearchPriorLookup>;
+  prior_queue?: Array<string>;
+  legacy_delivery?: string;
+}
+
+export interface ResearchState {
+  prior_reviews?: Array<ResearchPriorReview>;
+  prior_lookups?: Array<ResearchPriorLookup>;
+  prior_queue?: Array<string>;
+  legacy_delivery?: string;
+  engine: string;
+  stage: string;
+  brief: ResearchBrief;
+  goal_status: string;
+  sources: Record<string, ResearchSource>;
+  claims: Record<string, ResearchClaim>;
+  paper: ResearchArtifact | null;
+  delivery: ResearchArtifact | null;
+}
+
+export interface ResearchCall {
+  id: number;
+  revision: number;
+  provider: "openai" | "codex";
+  role: string;
+  subject: string;
+  model: string;
+  started: string;
+  finished: string | null;
+  status: string;
+  cost_nano: number | null;
+  error: string | null;
+}
+
+export interface ResearchEvent {
+  id: number;
+  created: string;
+  revision: number;
+  status: string;
+  note: string;
+}
+
 export interface ResearchOverview {
   path: string;
   start: "run" | "resume" | null;
@@ -724,5 +862,9 @@ export interface ResearchOverview {
   brief: ResearchBrief | null;
   config: ResearchConfig | null;
   status: ResearchStatus;
+  state: ResearchState;
+  doctor: ResearchDiagnostic | null;
+  calls: Array<ResearchCall>;
+  events: Array<ResearchEvent>;
   history: Array<ResearchCheckpoint>;
 }

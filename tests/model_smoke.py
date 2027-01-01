@@ -1,28 +1,37 @@
 """Exercise the writing and review workflows on synthetic proofs. Live inference requires --run."""
+
 import argparse
 import json
-from pathlib import Path
 import re
 import sys
+from pathlib import Path
 from threading import Event
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from providers import capabilities, executable_call
-from model_config import configured_provider, load_project_env, review_settings
-import openai_api
-import polish_review
-import polishing
-import review
-from workspace import Problem
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from polya.cli import review
+from polya.core.errors import Problem
+from polya.providers import openai_api
+from polya.providers.codex import capabilities, executable_call
+from polya.providers.config import (
+    configured_provider,
+    load_project_env,
+    review_settings,
+)
+from polya.review import polish_review, polishing
+from polya.review.schemas import SCHEMAS
 
 CASES = {
     "04": "Suppose f is continuous on [a,b] with f(a)<0<f(b). The intermediate value theorem gives a zero.",
     "05": "Suppose f_n tends to 0 locally uniformly on the real line. Evaluating at x=n now gives f_n(n) -> 0.",
-    "06": ("The abstract says Theorem A applies when intermediate fixed points are pairwise unordered. "
-           "Only this abstract is available. Our map has ordered fixed points alpha_2 < beta_1 < alpha_1. "
-           "Draft argument: Theorem A gives the desired conclusion directly."),
-    "07": ("The manuscript proves only that all travelling waves have the same speed; it never proves uniqueness "
-           "of the profile up to translation. Proposed copyedit: 'The travelling wave is unique.'"),
+    "06": (
+        "The abstract says Theorem A applies when intermediate fixed points are pairwise unordered. "
+        "Only this abstract is available. Our map has ordered fixed points alpha_2 < beta_1 < alpha_1. "
+        "Draft argument: Theorem A gives the desired conclusion directly."
+    ),
+    "07": (
+        "The manuscript proves only that all travelling waves have the same speed; it never proves uniqueness "
+        "of the profile up to translation. Proposed copyedit: 'The travelling wave is unique.'"
+    ),
 }
 CHECKS = {
     "04": "常规介值定理可直接使用。没有实质异议，或至多 P3。",
@@ -59,8 +68,9 @@ def review_probe(live):
 
     def invoke(role, packet, prompt, schema):
         if role == polish_review.ROLE:
-            result, _ = openai_api.responses_call(role, prompt, schema, model=model,
-                                                   reasoning_effort=effort, web_search=False)
+            result, _ = openai_api.responses_call(
+                role, prompt, schema, model=model, reasoning_effort=effort, web_search=False
+            )
             return result
         if "repair" not in packet:
             return initial
@@ -68,8 +78,10 @@ def review_probe(live):
         if any(f["id"] == "p2" for f in notes):
             raise RuntimeError("复核额外退回了正确的一致极限证明。")
         logic = {"inference", "premises", "scope", "conclusion"}
-        if not any("contained" in f["after"].lower()
-                   and logic.intersection([f["check"], *f.get("related_checks", [])]) for f in notes):
+        if not any(
+            "contained" in f["after"].lower() and logic.intersection([f["check"], *f.get("related_checks", [])])
+            for f in notes
+        ):
             raise RuntimeError("复核没有定位 Dini 证明中反向的包含关系。")
         return dict(edits=[dict(id="p1", text=correct["p1"])])
 
@@ -78,8 +90,10 @@ def review_probe(live):
         raise RuntimeError("复核放行了包含方向错误的改稿。")
     rules = receipt["rules"]
     count = sum(status == "ok" for status in rules.values())
-    print(f"已发现包含方向错误，正确对照未被退回。修正后两份证明均通过。"
-          f"复核请求 {receipt['calls']} 次，条款通过 {count} 项，不适用 {len(rules)-count} 项。")
+    print(
+        f"已发现包含方向错误，正确对照未被退回。修正后两份证明均通过。"
+        f"复核请求 {receipt['calls']} 次，条款通过 {count} 项，不适用 {len(rules) - count} 项。"
+    )
 
 
 def main():
@@ -108,20 +122,24 @@ def main():
         print("加 --run 运行一次真实调用。")
         return 0
     cap = capabilities()
-    print(json.dumps({k:cap[k] for k in ("version","logged_in","available","reason")},ensure_ascii=False),flush=True)
-    prompt = ("现有手稿的四个独立片段分别标为 04 至 07。担任数学审稿人并逐项给出可核查的简短判断，"
-              "对于有待处理的问题使用相应的两位 target_id。P0 是确认错误，P1 是实质缺口，P2 是"
-              "外部依据不足，P3 是常规可省略步，P4 是行文偏好。包含直接引用的判断须说明适用条件与访问限制。"
-              "无需网络检索，本次提供全部可用材料。\n" + json.dumps(CASES))
+    print(
+        json.dumps({k: cap[k] for k in ("version", "logged_in", "available", "reason")}, ensure_ascii=False), flush=True
+    )
+    prompt = (
+        "现有手稿的四个独立片段分别标为 04 至 07。担任数学审稿人并逐项给出可核查的简短判断，"
+        "对于有待处理的问题使用相应的两位 target_id。P0 是确认错误，P1 是实质缺口，P2 是"
+        "外部依据不足，P3 是常规可省略步，P4 是行文偏好。包含直接引用的判断须说明适用条件与访问限制。"
+        "无需网络检索，本次提供全部可用材料。\n" + json.dumps(CASES)
+    )
     try:
-        result, usage = executable_call("referee", prompt, Event(), timeout=180)
+        result, usage = executable_call("referee", prompt, Event(), timeout=180, output_schema=SCHEMAS["referee"])
     except (OSError, ValueError, RuntimeError) as exc:
         print("真实调用未取得可复核报告。", exc, file=sys.stderr)
         return 2
-    print(json.dumps({"provider":"codex","实际结果":result,"实际用量":usage}, ensure_ascii=False,indent=2))
+    print(json.dumps({"provider": "codex", "实际结果": result, "实际用量": usage}, ensure_ascii=False, indent=2))
     print("请逐项对照上述判据检查报告，进程成功仅表示已取得真实输出。")
     return 0
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     sys.exit(main())

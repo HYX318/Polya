@@ -1,0 +1,17 @@
+# Runtime uses the Python standard library from a source checkout.
+[dependency-groups]
+dev = ["ruff==0.14.14"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 120
+src = ["src", "."]
+extend-include = ["polya"]
+extend-exclude = ["web/dist", "web/static/vendor"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "PIE", "RUF100"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["polya"]
+known-local-folder = ["tests"]

@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Run the editor or the research CLI from this checkout."""
+"""Run Pólya from a source checkout without installing the package."""
+
 import sys
+from pathlib import Path
 
-from polya import main
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+    from polya.cli.main import main
 
-sys.exit(main())
+    raise SystemExit(main())
